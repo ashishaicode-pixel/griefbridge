@@ -1,0 +1,198 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('https://resource-static.bj.bcebos.com/fonts/Montserrat-VariableFont_wght.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Minimal palette — pure white base, dark-gray text, sage signal */
+    --background:    0 0% 100%;           /* #FFFFFF */
+    --foreground:    220 14% 11%;         /* #111827 */
+    --card:          210 17% 98%;         /* #F8F9FB */
+    --card-foreground: 220 14% 11%;
+    --popover:       0 0% 100%;
+    --popover-foreground: 220 14% 11%;
+    --primary:       150 18% 38%;         /* sage green — calm, trustworthy */
+    --primary-foreground: 0 0% 100%;
+    --secondary:     220 9% 93%;          /* light gray */
+    --secondary-foreground: 220 14% 11%;
+    --muted:         220 9% 93%;
+    --muted-foreground: 220 9% 42%;       /* #6B7280 */
+    --accent:        220 9% 93%;
+    --accent-foreground: 220 14% 11%;
+    --destructive:   0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border:        220 9% 91%;          /* #E5E7EB */
+    --input:         220 9% 91%;
+    --ring:          150 18% 38%;
+
+    /* Emotion colors — soft, minimal tints */
+    --emotion-sadness:  210 40% 78%;
+    --emotion-longing:  35  55% 70%;
+    --emotion-anger:    350 38% 72%;
+    --emotion-peace:    150 18% 65%;
+    --emotion-gratitude: 43 45% 60%;
+
+    /* Charts */
+    --chart-1: 150 18% 45%;
+    --chart-2: 43 45% 55%;
+    --chart-3: 220 14% 30%;
+    --chart-4: 210 40% 65%;
+    --chart-5: 35 55% 60%;
+
+    /* Sidebar */
+    --sidebar-background:        210 17% 98%;
+    --sidebar-foreground:        220 14% 11%;
+    --sidebar-primary:           150 18% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent:            220 9% 93%;
+    --sidebar-accent-foreground: 220 14% 11%;
+    --sidebar-border:            220 9% 91%;
+    --sidebar-ring:              150 18% 38%;
+
+    /* Status */
+    --success: 150 45% 42%;
+    --warning: 43 90% 52%;
+    --info:    210 75% 58%;
+  }
+
+  .dark {
+    --background:    220 14% 9%;
+    --foreground:    210 17% 93%;
+    --card:          220 14% 12%;
+    --card-foreground: 210 17% 93%;
+    --popover:       220 14% 12%;
+    --popover-foreground: 210 17% 93%;
+    --primary:       150 22% 52%;
+    --primary-foreground: 220 14% 9%;
+    --secondary:     220 14% 18%;
+    --secondary-foreground: 210 17% 93%;
+    --muted:         220 14% 18%;
+    --muted-foreground: 220 9% 58%;
+    --accent:        220 14% 18%;
+    --accent-foreground: 210 17% 93%;
+    --destructive:   0 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border:        220 14% 20%;
+    --input:         220 14% 20%;
+    --ring:          150 22% 52%;
+
+    --emotion-sadness:  210 40% 45%;
+    --emotion-longing:  35 55% 48%;
+    --emotion-anger:    350 38% 48%;
+    --emotion-peace:    150 18% 42%;
+    --emotion-gratitude: 43 45% 42%;
+
+    --chart-1: 150 22% 52%;
+    --chart-2: 43 45% 48%;
+    --chart-3: 210 17% 70%;
+    --chart-4: 210 40% 48%;
+    --chart-5: 35 55% 48%;
+
+    --sidebar-background:        220 14% 12%;
+    --sidebar-foreground:        210 17% 93%;
+    --sidebar-primary:           150 22% 52%;
+    --sidebar-primary-foreground: 220 14% 9%;
+    --sidebar-accent:            220 14% 18%;
+    --sidebar-accent-foreground: 210 17% 93%;
+    --sidebar-border:            220 14% 20%;
+    --sidebar-ring:              150 22% 52%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  *::-webkit-scrollbar          { width: 6px; background: transparent; }
+  *::-webkit-scrollbar-thumb    { background: hsl(var(--border)); border-radius: 3px; }
+
+  html { font-family: 'Montserrat', sans-serif; }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ─── Component utilities ───────────────────────────────────────────────── */
+
+@layer components {
+  /* Minimal entrance — fade + gentle rise */
+  .animate-in-up {
+    animation: fade-up 0.5s ease-out both;
+  }
+
+  /* Gentle pulse for primary CTA */
+  .animate-gentle-glow {
+    transition: opacity 0.2s ease;
+  }
+  .animate-gentle-glow:hover { opacity: 0.88; }
+
+  /* Chat slide animations */
+  .animate-slide-in-left {
+    animation: slide-in-left 0.35s ease-out;
+  }
+  .animate-slide-in-right {
+    animation: slide-in-right 0.35s ease-out;
+  }
+
+  /* Handwriting style for reflection card */
+  .text-handwriting {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-style: italic;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+  }
+
+  /* Aged paper — warm parchment for letter cards */
+  .bg-aged-paper {
+    background-color: hsl(40, 28%, 94%);
+    background-image: linear-gradient(hsl(40, 28%, 95%), hsl(40, 28%, 91%));
+  }
+
+  /* Emotion tints — all as subtle left-border accents */
+  .emotion-sadness  { border-left: 3px solid hsl(var(--emotion-sadness));  }
+  .emotion-longing  { border-left: 3px solid hsl(var(--emotion-longing));  }
+  .emotion-anger    { border-left: 3px solid hsl(var(--emotion-anger));    }
+  .emotion-peace    { border-left: 3px solid hsl(var(--emotion-peace));    }
+  .emotion-gratitude{ border-left: 3px solid hsl(var(--emotion-gratitude));}
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────── */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes breathing {
+  0%, 100% { transform: scale(1);   opacity: 0.6; }
+  50%       { transform: scale(1.08); opacity: 0.85; }
+}
