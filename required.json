@@ -1,0 +1,1 @@
+{"required_secrets": ["DATABASE_URL", "GB_JWT_SECRET"]}
